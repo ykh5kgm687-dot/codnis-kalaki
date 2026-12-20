@@ -46,7 +46,19 @@ font-size:14px;line-height:1.9
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-const map = L.map('map').setView([42.3235,42.5985],16);
+  const bounds = L.latLngBounds(
+  [42.29, 42.55],
+  [42.36, 42.65]
+);
+
+const map = L.map('map', {
+  center: [42.3235, 42.5985],
+  zoom: 16,
+  minZoom: 14,
+  maxZoom: 20,
+  maxBounds: bounds,
+  maxBoundsViscosity: 1
+});
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
 maxZoom:20,
