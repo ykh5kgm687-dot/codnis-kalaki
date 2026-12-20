@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ცოდნის ქალაქი</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#172554}
+header{background:#173b75;color:white;padding:25px;text-align:center}
+header h1{font-size:30px;margin:0}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:15px}
+button{border:0;border-radius:12px;padding:12px 16px;background:#2563eb;color:white;font-size:15px}
+main{max-width:1000px;margin:auto;padding:15px}
+.card{background:white;padding:20px;border-radius:18px;margin:14px 0;box-shadow:0 4px 15px #0001}
+h2{color:#1d4ed8}
+.map{height:350px;border-radius:15px;overflow:hidden}
+iframe{width:100%;height:100%;border:0}
+footer{text-align:center;padding:25px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>🏙️ ცოდნის ქალაქი</h1>
+<p>ისწავლე, ითამაშე და აღმოაჩინე!</p>
+</header>
+<nav>
+<button onclick="show('home')">მთავარი</button>
+<button onclick="show('lessons')">გაკვეთილები</button>
+<button onclick="show('quiz')">ტესტები</button>
+<button onclick="show('map')">ქალაქის რუკა</button>
+</nav>
+<main>
+<section id="home" class="card">
+<h2>მოგესალმები ცოდნის ქალაქში!</h2>
+<p>აქ შეგიძლია ისწავლო ახალი რამ, შეამოწმო ცოდნა და დაათვალიერო ქალაქი.</p>
+</section>
+<section id="lessons" class="card" hidden>
+<h2>📚 გაკვეთილები</h2>
+<p>მათემატიკა — ისწავლე რიცხვები და ამოცანები.</p>
+<p>ქართული — ისწავლე კითხვა და წერა.</p>
+<p>ინგლისური — ისწავლე ახალი სიტყვები.</p>
+</section>
+<section id="quiz" class="card" hidden>
+<h2>📝 პატარა ტესტი</h2>
+<p>რამდენია 5 + 3?</p>
+<button onclick="answer(8)">8</button>
+<button onclick="answer(10)">10</button>
+<button onclick="answer(6)">6</button>
+<p id="result"></p>
+</section>
+<section id="map" class="card" hidden>
+<h2>🗺️ ქალაქის რუკა</h2>
+<p>დაათვალიერე წყალტუბო ახლოდან.</p>
+<div class="map">
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=42.57%2C42.30%2C42.63%2C42.35&layer=mapnik&marker=42.3235%2C42.5985"></iframe>
+</div>
+</section>
+</main>
+<footer>© 2026 ცოდნის ქალაქი</footer>
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.hidden=true);
+document.getElementById(id).hidden=false;
+}
+function answer(n){
+document.getElementById('result').textContent=
+n===8?'სწორია! ყოჩაღ! 🎉':'სცადე კიდევ! 😊';
+}
+</script>
+</body>
+</html>
