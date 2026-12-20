@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ცოდნის ქალაქი — წყალტუბო</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif}
+#map{height:100%;width:100%}
+.header{
+position:absolute;top:12px;left:50%;
+transform:translateX(-50%);
+z-index:1000;background:white;
+padding:13px 20px;border-radius:15px;
+box-shadow:0 3px 12px #0004;
+font-weight:bold;font-size:18px;
+white-space:nowrap;color:#173b75
+}
+.legend{
+position:absolute;bottom:25px;left:12px;
+z-index:1000;background:white;
+padding:12px 15px;border-radius:12px;
+box-shadow:0 2px 10px #0003;
+font-size:14px;line-height:1.9
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🏙️ ცოდნის ქალაქი — წყალტუბო</div>
+<div id="map"></div>
+
+<div class="legend">
+🏫 სკოლები<br>
+🏛️ ისტორიული შენობები<br>
+🌳 პარკი
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+const map = L.map('map').setView([42.3235,42.5985],16);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:20,
+attribution:'© OpenStreetMap'
+}).addTo(map);
+
+const places = [
+{
+name:'წყალტუბოს №1 საჯარო სკოლა',
+coords:[42.3250,42.5970],
+type:'school',
+info:'საჯარო სკოლა წყალტუბოში'
+},
+{
+name:'წყალტუბოს №3 საჯარო სკოლა',
+coords:[42.3208,42.6000],
+type:'school',
+info:'საჯარო სკოლა წყალტუბოში'
+},
+{
+name:'წყალტუბოს №4 საჯარო სკოლა',
+coords:[42.3185,42.5955],
+type:'school',
+info:'საჯარო სკოლა წყალტუბოში'
+},
+{
+name:'სანატორიუმი მეტალურგი',
+coords:[42.32546,42.59366],
+type:'building',
+info:'ისტორიული საკურორტო შენობა'
+},
+{
+name:'სანატორიუმი საქართველო',
+coords:[42.31581,42.59044],
+type:'building',
+info:'ისტორიული შენობა წყალტუბოში'
+},
+{
+name:'წყალტუბოს ცენტრალური პარკი',
+coords:[42.3235,42.5985],
+type:'park',
+info:'ქალაქის ცენტრალური პარკი'
+}
+];
+
+places.forEach(place=>{
+let emoji = place.type==='school'?'🏫':
+place.type==='park'?'🌳':'🏛️';
+
+L.marker(place.coords)
+.addTo(map)
+.bindPopup(
+'<h3>'+emoji+' '+place.name+'</h3><p>'+place.info+'</p>'
+);
+});
+
+// რუკის საწყისი ხედის კონტროლი
+L.control.scale().addTo(map);
+</script>
+
+</body>
+</html>
